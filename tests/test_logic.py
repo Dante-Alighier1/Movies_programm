@@ -11,8 +11,13 @@ class TestMovieCatalog(unittest.TestCase):
         self.temp_file = tempfile.NamedTemporaryFile(mode='w', delete=False, suffix='.json')
         self.temp_file.close()
         self.test_data = [
+<<<<<<< HEAD
             {"id": 1, "title": "The Matrix", "year": 1999, "watched": False},
             {"id": 2, "title": "Inception", "year": 2010, "watched": True}
+=======
+            {"id": 1, "title": "The Matrix", "year": 1999, "watched": False, "genre": "Фантастика"},
+            {"id": 2, "title": "Inception", "year": 2010, "watched": True, "genre": "Триллер"}
+>>>>>>> feature/movie-catalog
         ]
 
     def tearDown(self):
@@ -39,8 +44,14 @@ class TestMovieCatalog(unittest.TestCase):
         self.assertEqual(movies[0]['year'], 2023)
         self.assertEqual(movies[0]['id'], 1)
         self.assertFalse(movies[0]['watched'])
+<<<<<<< HEAD
 
         movies = add_movie(movies, "Another Movie", 2024)
+=======
+        self.assertEqual(movies[0].get('genre'), "Не указан")
+
+        movies = add_movie(movies, "Another Movie", 2024, "Фантастика")
+>>>>>>> feature/movie-catalog
         self.assertEqual(len(movies), 2)
         self.assertEqual(movies[1]['id'], 2)
 
@@ -75,7 +86,10 @@ class TestMovieCatalog(unittest.TestCase):
     def test_save_movies(self):
         save_movies(self.temp_file.name, self.test_data)
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> feature/movie-catalog
         self.assertTrue(os.path.exists(self.temp_file.name))
 
         with open(self.temp_file.name, 'r', encoding='utf-8') as f:
@@ -83,6 +97,9 @@ class TestMovieCatalog(unittest.TestCase):
 
         self.assertEqual(loaded_data, self.test_data)
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> feature/movie-catalog
 if __name__ == '__main__':
     unittest.main()

@@ -12,11 +12,19 @@ def load_movies(path: str) -> List[Dict]:
 
 
 def save_movies(path: str, movies: List[Dict]) -> None:
+<<<<<<< HEAD
     with open(path, 'w') as file:
         json.dump(movies, file, ensure_ascii=False, indent=2)
 
 
 def add_movie(movies: List[Dict], title: str, year: int) -> List[Dict]:
+=======
+    with open(path, 'w', encoding='utf-8') as file:
+        json.dump(movies, file, ensure_ascii=False, indent=2)
+
+
+def add_movie(movies: List[Dict], title: str, year: int, genre: str) -> List[Dict]:
+>>>>>>> feature/movie-catalog
     if not movies:
         new_id = 1
     else:
@@ -26,6 +34,10 @@ def add_movie(movies: List[Dict], title: str, year: int) -> List[Dict]:
         'id': new_id,
         'title': title,
         'year': year,
+<<<<<<< HEAD
+=======
+        'genre': genre,
+>>>>>>> feature/movie-catalog
         'watched': False
     }
 

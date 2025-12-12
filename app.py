@@ -14,7 +14,13 @@ def display_movies(movies):
     print("СПИСОК ФИЛЬМОВ:")
     for movie in movies:
         status = "✓" if movie['watched'] else "✗"
+<<<<<<< HEAD
         print(f"ID: {movie['id']} | {movie['title']} ({movie['year']}) | Просмотрен: {status}")
+=======
+        genre = movie.get('genre', 'Не указан')
+        print(f"ID: {movie['id']} | {movie['title']} ({movie['year']}) | "
+              f"Жанр: {genre} | Просмотрен: {status}")
+>>>>>>> feature/movie-catalog
     print("=" * 50)
 
 
@@ -41,7 +47,15 @@ def add_new_movie(movies):
         print("Год должен быть числом!")
         return movies
 
+<<<<<<< HEAD
     movies = add_movie(movies, title, year)
+=======
+    genre = input("Введите жанр фильма (Enter для пропуска): ").strip()
+    if not genre:
+        genre = "Не указан"
+
+    movies = add_movie(movies, title, year, genre)
+>>>>>>> feature/movie-catalog
     save_movies(DATA_FILE, movies)
     print(f"Фильм '{title}' ({year}) успешно добавлен!")
     return movies
